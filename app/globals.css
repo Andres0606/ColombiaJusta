@@ -1,47 +1,188 @@
 @import "tailwindcss";
 
+/* =========================================================
+   VARIABLES GLOBALES
+========================================================= */
+
 :root {
-  --background: #F8F6F1;
-  --foreground: #1B2A4A;
+  --background: #ffffff;
+  --foreground: #073766;
 
   /* Colombia Justa Design System */
-  --navy: #1B2A4A;
-  --navy-light: #2A3F6B;
-  --gold: #C8A951;
-  --green: #2D6A4F;
-  --red: #8B2635;
-  --ivory: #F8F6F1;
-  --text-secondary: #5A5A78;
-  --border: #E8E4DD;
+  --navy: #073766;
+  --navy-dark: #06335b;
+  --navy-light: #2a5a85;
+
+  --gold: #f4ae1a;
+  --gold-dark: #d99a11;
+
+  --green: #2d6a4f;
+  --red: #8b2635;
+
+  --ivory: #f8f6f1;
+
+  --text-secondary: #5a5a78;
+  --border: #e8e4dd;
 }
+
+/* =========================================================
+   TAILWIND THEME
+========================================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
   --color-navy-light: var(--navy-light);
+
   --color-gold: var(--gold);
   --color-green: var(--green);
   --color-red: var(--red);
+
   --color-ivory: var(--ivory);
   --color-text-secondary: var(--text-secondary);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================================
+   RESET / BASE
+========================================================= */
+
+html {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+
+  scroll-behavior: smooth;
+
+  /*
+   Oculta scrollbar en Firefox
+  */
+  scrollbar-width: none;
+
+  /*
+   Navegadores antiguos de Microsoft
+  */
+  -ms-overflow-style: none;
 }
 
 body {
+  width: 100%;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
   background: var(--background);
   color: var(--foreground);
+
   font-family: Arial, Helvetica, sans-serif;
+
+  /*
+   Evita la franja lateral causada por
+   elementos que sobresalen horizontalmente
+  */
+  overflow-x: hidden;
 }
 
-/* ── Custom Animations ── */
+/*
+Ocultar scrollbar en Chrome, Edge y Safari.
+La página SIGUE desplazándose normalmente
+con rueda del mouse, touchpad o pantalla táctil.
+*/
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* =========================================================
+   RESET GENERAL
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   SELECCIÓN DE TEXTO
+========================================================= */
+
+::selection {
+  background: var(--gold);
+  color: #ffffff;
+}
+
+/* =========================================================
+   FORMULARIOS
+========================================================= */
+
+input,
+textarea,
+select {
+  color: var(--navy);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8ca3ba;
+  opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* =========================================================
+   ANIMACIONES
+========================================================= */
+
 @keyframes fade-in-up {
   from {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -49,8 +190,13 @@ body {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slide-in-left {
@@ -58,6 +204,7 @@ body {
     opacity: 0;
     transform: translateX(-32px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -69,6 +216,7 @@ body {
     opacity: 0;
     transform: translateX(32px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -76,8 +224,14 @@ body {
 }
 
 @keyframes gold-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
 }
 
 @keyframes count-up {
@@ -85,11 +239,16 @@ body {
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
+/* =========================================================
+   CLASES DE ANIMACIÓN
+========================================================= */
 
 .animate-fade-in-up {
   animation: fade-in-up 0.7s ease-out both;
@@ -115,116 +274,196 @@ body {
   animation: count-up 0.5s ease-out both;
 }
 
-/* Staggered delays for grid items */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-.delay-600 { animation-delay: 600ms; }
-.delay-700 { animation-delay: 700ms; }
-.delay-800 { animation-delay: 800ms; }
+/* =========================================================
+   DELAYS
+========================================================= */
 
-/* Gold accent underline */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-600 {
+  animation-delay: 600ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-800 {
+  animation-delay: 800ms;
+}
+
+/* =========================================================
+   GOLD UNDERLINE
+========================================================= */
+
 .gold-underline {
   position: relative;
   display: inline-block;
 }
+
 .gold-underline::after {
-  content: '';
+  content: "";
+
   position: absolute;
+
   bottom: -8px;
   left: 0;
+
   width: 60px;
   height: 3px;
+
   background: var(--gold);
+
   border-radius: 2px;
 }
 
-/* Glass card effect */
+/* =========================================================
+   GLASS CARD
+========================================================= */
+
 .glass-card {
   background: rgba(255, 255, 255, 0.08);
+
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Service card hover gold border */
+/* =========================================================
+   SERVICE CARD
+========================================================= */
+
 .service-card {
   position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
+
 .service-card::before {
-  content: '';
+  content: "";
+
   position: absolute;
+
   top: 0;
   left: 0;
   right: 0;
+
   height: 3px;
+
   background: var(--gold);
+
   transform: scaleX(0);
+  transform-origin: center;
+
   transition: transform 0.35s ease;
+
   border-radius: 2px 2px 0 0;
 }
+
 .service-card:hover::before {
   transform: scaleX(1);
 }
+
 .service-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(27, 42, 74, 0.1);
+
+  box-shadow: 0 12px 32px rgba(7, 55, 102, 0.1);
 }
 
-/* ==========================================
-   COLOMBIA JUSTA - AJUSTES GENERALES
-========================================== */
+/* =========================================================
+   SCROLL OFFSET
+   Evita que el header sticky tape las secciones
+========================================================= */
 
-html {
-  scroll-behavior: smooth;
+section[id] {
+  scroll-margin-top: 100px;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background: #ffffff;
-  color: #073766;
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+/* =========================================================
+   UTILIDADES DEL SITIO
+========================================================= */
+
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
-* {
-  box-sizing: border-box;
+.section-title {
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-::selection {
-  background: #f4ae1a;
-  color: #ffffff;
+.section-subtitle {
+  color: var(--text-secondary);
+  line-height: 1.75;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+  .site-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
-input,
-textarea,
-select,
-button {
-  font: inherit;
+@media (max-width: 640px) {
+  .site-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  section[id] {
+    scroll-margin-top: 80px;
+  }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
+/* =========================================================
+   ACCESIBILIDAD
+   Reduce animaciones si el usuario lo solicita
+========================================================= */
 
-::-webkit-scrollbar-track {
-  background: #f3f3f3;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #b8b8b8;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #8f8f8f;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
