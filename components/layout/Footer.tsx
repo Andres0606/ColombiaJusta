@@ -105,12 +105,12 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C8A951]" />
 
-                <a
-                  href="mailto:correo@gmail.com"
-                  className="text-sm text-white/70 transition-colors hover:text-[#C8A951]"
-                >
-                  correo@gmail.com
-                </a>
+                  <a
+                    href="mailto:colombiajusta@derechoshumanos.com.co"
+                    className="transition hover:text-[#F4AE1A]"
+                  >
+                    colombiajusta@derechoshumanos.com.co
+                  </a>
               </li>
             </ul>
           </div>

@@ -10,22 +10,9 @@ export default function Header() {
 
   return (
     <>
-      {/* BARRA SUPERIOR */}
-      <div className="hidden bg-[#06335b] text-white md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
-          <div className="flex gap-8">
-            <span>📍 Villavicencio, Meta - Colombia</span>
-            <span>◷ Lun - Vie 8:00 a.m. - 5:00 p.m.</span>
-          </div>
-
-          <span>☎ Línea de orientación: +57 310 882 5150</span>
-        </div>
-      </div>
-
-      {/* HEADER PRINCIPAL */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
         <div className="mx-auto flex h-[92px] max-w-7xl items-center justify-between px-6">
-          
+
           {/* LOGO */}
           <Link href="/" className="relative block h-[65px] w-[250px]">
             <Image
@@ -75,7 +62,7 @@ export default function Header() {
             </Link>
 
             <Link
-              href="/#orientacion"
+              href="/#contacto"
               className="text-sm font-semibold text-[#073766] hover:text-[#F4AE1A]"
             >
               Contacto
@@ -105,7 +92,6 @@ export default function Header() {
           </button>
         </div>
 
-        {/* MENÚ MOBILE */}
         {abierto && (
           <nav className="border-t bg-white px-6 py-6 lg:hidden">
             <div className="flex flex-col gap-5">
@@ -113,32 +99,24 @@ export default function Header() {
                 Inicio
               </Link>
 
-              <Link
-                href="/nosotros"
-                onClick={() => setAbierto(false)}
-              >
+              <Link href="/nosotros" onClick={() => setAbierto(false)}>
                 Quiénes somos
               </Link>
 
-              <Link
-                href="/servicios"
-                onClick={() => setAbierto(false)}
-              >
+              <Link href="/servicios" onClick={() => setAbierto(false)}>
                 Nuestros programas
               </Link>
 
-              <Link
-                href="/#orientacion"
-                onClick={() => setAbierto(false)}
-              >
+              <Link href="/#orientacion" onClick={() => setAbierto(false)}>
                 Rutas de atención
               </Link>
 
-              <Link
-                href="/#programas"
-                onClick={() => setAbierto(false)}
-              >
+              <Link href="/#programas" onClick={() => setAbierto(false)}>
                 Actividades
+              </Link>
+
+              <Link href="/#contacto" onClick={() => setAbierto(false)}>
+                Contacto
               </Link>
 
               <Link
