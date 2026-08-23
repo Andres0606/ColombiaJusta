@@ -172,3 +172,41 @@ body {
   transform: translateY(-4px);
   box-shadow: 0 12px 32px rgba(27, 42, 74, 0.1);
 }
+
+/* ==========================================
+   COLOMBIA JUSTA - AJUSTES GENERALES
+========================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #073766;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #f4ae1a;
+  color: #ffffff;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}

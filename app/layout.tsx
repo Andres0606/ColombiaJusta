@@ -6,24 +6,22 @@ import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Colombia Justa | Defensa de Derechos Humanos",
+  title: "Colombia Justa | Derechos Humanos",
   description:
-    "ONG dedicada a la defensa, promoción y protección de los derechos humanos en Colombia. Asesoría jurídica, derechos de petición, tutelas y apoyo a víctimas.",
-  keywords:
-    "derechos humanos, Colombia, ONG, tutelas, derechos de petición, defensor, víctimas, asesoría jurídica",
+    "Organización dedicada a la defensa, promoción y protección de los derechos humanos en Colombia.",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="es" className="h-full scroll-smooth">
-      <body className="min-h-screen flex flex-col bg-white text-[#1A1A2E]">
+    <html lang="es" className="scroll-smooth">
+      <body className="min-h-screen bg-white text-[#1A1A2E]">
         <Header />
 
-        <main className="flex-1">
+        <main>
           {children}
         </main>
 
