@@ -93,12 +93,12 @@ ${descripcion}`;
                   Solicitar orientación
                 </a>
 
-                <a
-                  href="#programas"
-                  className="inline-flex items-center justify-center rounded-md border border-white/60 px-7 py-4 text-sm font-bold text-white transition duration-200 hover:border-white hover:bg-white/10"
-                >
-                  Conocer nuestras rutas
-                </a>
+              <a
+                href="#programas"
+                className="inline-flex items-center justify-center rounded-md border border-white/70 px-7 py-4 text-sm font-bold !text-white transition duration-200 hover:border-[#F4AE1A] hover:bg-[#F4AE1A] hover:!text-white"
+              >
+                Conocer nuestras rutas
+              </a>
 
               </div>
 
